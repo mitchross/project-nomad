@@ -1,7 +1,6 @@
 # Agent Instructions
 
-## Mink Knowledge Capture
+## Agent memory
 
-Keep Mink updated during substantive work. Hooks may track session state automatically, but durable decisions, verified root causes, runbooks, and gotchas require explicit note capture with `mink note` or `/mink:note`.
-
-Use `mink note --project project-nomad --category resources` for durable references and `--category projects` for active decisions or followups. Do not capture routine edits, raw command output, or unverified hypotheses. Mention saved Mink note paths in the final response.
+Hindsight records agent sessions automatically. Treat recalled memories as dated evidence: verify them against the current code and live state.
+Put durable runbooks and gotchas in `docs/`.
