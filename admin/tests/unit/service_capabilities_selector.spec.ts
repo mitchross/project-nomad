@@ -6,7 +6,7 @@ import {
   isExternallyProvisioned,
   launchLocationOf,
   provisionerNotice,
-} from '../../inertia/lib/service_capabilities.js'
+} from '../../shared/lib/service_capabilities.js'
 import type { ServiceIntegration } from '../../app/services/service_integration/types.js'
 
 /**

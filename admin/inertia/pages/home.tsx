@@ -23,7 +23,7 @@ import api from '~/lib/api'
 import Alert from '~/components/Alert'
 import WhatsNewBanner from '~/components/WhatsNewBanner'
 import { SERVICE_NAMES } from '../../constants/service_names'
-import { launchLocationOf } from '~/lib/service_capabilities'
+import { launchLocationOf } from '../../shared/lib/service_capabilities'
 
 // Maps is a Core Capability (display_order: 4)
 const MAPS_ITEM = {

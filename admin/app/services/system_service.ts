@@ -4,7 +4,7 @@ import { inject } from '@adonisjs/core'
 import { DockerService } from '#services/docker_service'
 import { ServiceSlim } from '../../types/services.js'
 import logger from '@adonisjs/core/services/logger'
-import si from 'systeminformation'
+import * as si from 'systeminformation'
 import {
   GpuHealthStatus,
   NomadDiskInfo,
@@ -21,7 +21,7 @@ import env from '#start/env'
 import KVStore from '#models/kv_store'
 import { KV_STORE_SCHEMA, KVStoreKey } from '../../types/kv_store.js'
 import { isNewerVersion } from '../utils/version.js'
-import { invalidateAssistantNameCache } from '../../config/inertia.js'
+import { invalidateAssistantNameCache } from '#middleware/inertia_middleware'
 import { KiwixLibraryService } from '#services/kiwix_library_service'
 import { K8S_SERVICE_URL_ENV_VARS } from '../utils/k8s_service_env.js'
 import { ServiceIntegrationResolver } from './service_integration/resolver.js'

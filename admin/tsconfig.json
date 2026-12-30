@@ -2,7 +2,18 @@
   "extends": "@adonisjs/tsconfig/tsconfig.app.json",
   "compilerOptions": {
     "rootDir": "./",
-    "outDir": "./build"
+    "outDir": "./build",
+    "jsx": "react"
   },
-  "exclude": ["./inertia/**/*", "tests/standalone/**/*", "node_modules", "build"]
+  "exclude": [
+    "./inertia/**/*",
+    "tests/standalone/**/*",
+    "node_modules",
+    "build"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.inertia.json"
+    }
+  ]
 }

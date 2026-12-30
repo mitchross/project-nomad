@@ -1,4 +1,4 @@
-FROM alpine:3.20
+FROM alpine:3.25.1
 RUN apk add --no-cache util-linux bash
 COPY collect-disk-info.sh /usr/local/bin/collect-disk-info.sh
 RUN chmod +x /usr/local/bin/collect-disk-info.sh && mkdir -p /storage

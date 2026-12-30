@@ -3,7 +3,7 @@ import { Dialog, Transition } from '@headlessui/react'
 import { IconAlertTriangle, IconX } from '@tabler/icons-react'
 import { formatBytes } from '~/lib/util'
 import StyledButton from './StyledButton'
-import type { GuardrailVerdict } from '~/lib/kb_guardrail'
+import type { GuardrailVerdict } from '../../shared/lib/kb_guardrail'
 
 /**
  * One-time confirmation modal for bulk indexing actions that trip the

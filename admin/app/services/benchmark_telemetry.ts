@@ -1,5 +1,5 @@
 import transmit from '@adonisjs/transmit/services/main'
-import si from 'systeminformation'
+import * as si from 'systeminformation'
 import logger from '@adonisjs/core/services/logger'
 import { BROADCAST_CHANNELS } from '../../constants/broadcast.js'
 import type { BenchmarkStatus, BenchmarkTelemetry } from '../../types/benchmark.js'

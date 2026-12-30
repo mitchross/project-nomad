@@ -12,7 +12,7 @@ import {
   type KbFileGroup,
   type KbFileSort,
   type KbFileSortKey,
-} from '~/lib/kb_file_grouping'
+} from '../../../shared/lib/kb_file_grouping'
 import type { KbIngestStateValue } from '../../../types/kb_ingest_state'
 import { formatBytes } from '~/lib/util'
 import {

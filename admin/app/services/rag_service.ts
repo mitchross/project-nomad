@@ -1977,7 +1977,7 @@ export class RagService {
     const { EmbedFileJob } = await import('#jobs/embed_file_job')
     const { QueueService } = await import('#services/queue_service')
     const queue = QueueService.getInstance().getQueue(EmbedFileJob.queue)
-    const inflight = await queue.getJobs(['waiting', 'active', 'delayed', 'paused'])
+    const inflight = await queue.getJobs(['waiting', 'active', 'delayed'])
     if (inflight.some((j) => j.data?.filePath === source)) {
       return {
         success: false,
@@ -2038,8 +2038,8 @@ export class RagService {
     const { EmbedFileJob } = await import('#jobs/embed_file_job')
     const { QueueService } = await import('#services/queue_service')
     const queue = QueueService.getInstance().getQueue(EmbedFileJob.queue)
-    const counts = await queue.getJobCounts('waiting', 'active', 'delayed', 'paused')
-    return (counts.waiting || 0) + (counts.active || 0) + (counts.delayed || 0) + (counts.paused || 0) > 0
+    const counts = await queue.getJobCounts('waiting', 'active', 'delayed')
+    return (counts.waiting || 0) + (counts.active || 0) + (counts.delayed || 0) > 0
   }
 
   /**

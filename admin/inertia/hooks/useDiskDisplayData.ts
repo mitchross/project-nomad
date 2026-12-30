@@ -1,5 +1,5 @@
 import { NomadDiskInfo } from '../../types/system'
-import { Systeminformation } from 'systeminformation'
+import type * as si from 'systeminformation'
 import { formatBytes } from '~/lib/util'
 
 type DiskDisplayItem = {
@@ -15,7 +15,7 @@ type DiskDisplayItem = {
 /** Get all valid disks formatted for display (settings/system page) */
 export function getAllDiskDisplayItems(
   disks: NomadDiskInfo[] | undefined,
-  fsSize: Systeminformation.FsSizeData[] | undefined
+  fsSize: Awaited<ReturnType<typeof si.fsSize>> | undefined
 ): DiskDisplayItem[] {
   const validDisks = disks?.filter((d) => d.totalSize > 0) || []
 
@@ -87,7 +87,7 @@ export function getAllDiskDisplayItems(
 /** Get primary disk info for storage projection (easy-setup page) */
 export function getPrimaryDiskInfo(
   disks: NomadDiskInfo[] | undefined,
-  fsSize: Systeminformation.FsSizeData[] | undefined
+  fsSize: Awaited<ReturnType<typeof si.fsSize>> | undefined
 ): { totalSize: number; totalUsed: number } | null {
   // First, check if /app/storage is on a dedicated filesystem (e.g. NFS mount).
   // This is the most accurate source since it reflects the actual backing

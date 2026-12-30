@@ -36,7 +36,7 @@ export class DownloadModelJob {
   static async signalCancel(jobId: string): Promise<void> {
     const queueService = QueueService.getInstance()
     const queue = queueService.getQueue(this.queue)
-    const client = await queue.client
+    const client = await queue.getBackend().client
     await client.set(this.cancelKey(jobId), '1', { EX: 300 }) // 5 min TTL
   }
 
@@ -72,7 +72,7 @@ export class DownloadModelJob {
 
     // Get Redis client for checking cancel signals from the API process
     const queueService = QueueService.getInstance()
-    const cancelRedis = await queueService.getQueue(DownloadModelJob.queue).client
+    const cancelRedis = await queueService.getQueue(DownloadModelJob.queue).getBackend().client
 
     // Track whether cancellation was explicitly requested by the user. Only user-initiated
     // cancels become UnrecoverableError — other failures (e.g., transient network errors)
