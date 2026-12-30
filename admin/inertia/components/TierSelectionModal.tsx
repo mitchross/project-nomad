@@ -10,7 +10,7 @@ import classNames from 'classnames'
 import DynamicIcon, { DynamicIconName } from './DynamicIcon'
 import StyledButton from './StyledButton'
 import KbGuardrailModal from './KbGuardrailModal'
-import { evaluateGuardrail, type GuardrailVerdict } from '~/lib/kb_guardrail'
+import { evaluateGuardrail, type GuardrailVerdict } from '../../shared/lib/kb_guardrail'
 import { useSystemInfo } from '~/hooks/useSystemInfo'
 import { getPrimaryDiskInfo } from '~/hooks/useDiskDisplayData'
 

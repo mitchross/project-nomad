@@ -166,7 +166,7 @@ export class DownloadService {
         } catch {
           // Job may be locked by the worker after cancel. Remove the stale lock and retry.
           try {
-            const client = await queue.client
+            const client = await queue.getBackend().client
             await client.del(`bull:${queueName}:${jobId}:lock`)
             await job.remove()
           } catch {
@@ -416,7 +416,7 @@ export class DownloadService {
     } catch {
       // Lock contention fallback: clear lock and retry once
       try {
-        const client = await queue.client
+        const client = await queue.getBackend().client
         await client.del(`bull:${queueName}:${jobId}:lock`)
         const updatedJob = await queue.getJob(jobId)
         if (updatedJob) await updatedJob.remove()

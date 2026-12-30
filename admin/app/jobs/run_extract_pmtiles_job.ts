@@ -51,7 +51,7 @@ export class RunExtractPmtilesJob {
   static async signalCancel(jobId: string): Promise<void> {
     const queueService = QueueService.getInstance()
     const queue = queueService.getQueue(this.queue)
-    const client = await queue.client
+    const client = await queue.getBackend().client
     await client.set(this.cancelKey(jobId), '1', { EX: 300 })
   }
 
@@ -78,7 +78,7 @@ export class RunExtractPmtilesJob {
     )
 
     const queueService = QueueService.getInstance()
-    const cancelRedis = await queueService.getQueue(RunExtractPmtilesJob.queue).client
+    const cancelRedis = await queueService.getQueue(RunExtractPmtilesJob.queue).getBackend().client
 
     let userCancelled = false
     let proc: ChildProcess | null = null

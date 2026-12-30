@@ -1,4 +1,4 @@
-import { Systeminformation } from 'systeminformation'
+import type * as si from 'systeminformation'
 
 export type GpuHealthStatus = {
   status: 'ok' | 'passthrough_failed' | 'no_gpu' | 'ollama_not_installed'
@@ -9,14 +9,14 @@ export type GpuHealthStatus = {
 }
 
 export type SystemInformationResponse = {
-  cpu: Systeminformation.CpuData
-  mem: Systeminformation.MemData
-  os: Systeminformation.OsData
+  cpu: Awaited<ReturnType<typeof si.cpu>>
+  mem: Awaited<ReturnType<typeof si.mem>>
+  os: Awaited<ReturnType<typeof si.osInfo>>
   disk: NomadDiskInfo[]
-  currentLoad: Systeminformation.CurrentLoadData
-  fsSize: Systeminformation.FsSizeData[]
-  uptime: Systeminformation.TimeData
-  graphics: Systeminformation.GraphicsData
+  currentLoad: Awaited<ReturnType<typeof si.currentLoad>>
+  fsSize: Awaited<ReturnType<typeof si.fsSize>>
+  uptime: Awaited<ReturnType<typeof si.time>>
+  graphics: Awaited<ReturnType<typeof si.graphics>>
   gpuHealth?: GpuHealthStatus
 }
 

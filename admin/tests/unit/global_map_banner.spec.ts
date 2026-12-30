@@ -1,7 +1,7 @@
 import * as assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { hasDownloadedGlobalMap } from '../../inertia/lib/global_map_banner.js'
+import { hasDownloadedGlobalMap } from '../../shared/lib/global_map_banner.js'
 
 test('returns true when the global map key already exists on disk', () => {
   assert.equal(

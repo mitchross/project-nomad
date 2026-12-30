@@ -519,7 +519,7 @@ export class EmbedFileJob {
   static async cancelAllJobs(): Promise<{ cancelled: number; filesDeleted: number }> {
     const queueService = QueueService.getInstance()
     const queue = queueService.getQueue(this.queue)
-    const jobs = await queue.getJobs(['waiting', 'active', 'delayed', 'paused', 'failed'])
+    const jobs = await queue.getJobs(['waiting', 'active', 'delayed', 'failed'])
 
     let filesDeleted = 0
     for (const job of jobs) {

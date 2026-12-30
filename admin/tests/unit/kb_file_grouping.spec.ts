@@ -5,7 +5,7 @@ import {
   classifyKbFile,
   groupAndSortKbFiles,
   sourceToDisplayName,
-} from '../../inertia/lib/kb_file_grouping.js'
+} from '../../shared/lib/kb_file_grouping.js'
 import type { StoredFileInfo } from '../../types/rag.js'
 
 /** Wrap source paths into the minimal StoredFileInfo shape that

@@ -5,7 +5,7 @@ import {
   GUARDRAIL_ABSOLUTE_BYTES,
   GUARDRAIL_FREE_DISK_RATIO,
   evaluateGuardrail,
-} from '../../inertia/lib/kb_guardrail.js'
+} from '../../shared/lib/kb_guardrail.js'
 
 const GB = 1024 * 1024 * 1024
 

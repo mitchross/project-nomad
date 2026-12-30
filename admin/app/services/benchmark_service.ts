@@ -1,7 +1,7 @@
 import { inject } from '@adonisjs/core'
 import logger from '@adonisjs/core/services/logger'
 import transmit from '@adonisjs/transmit/services/main'
-import si from 'systeminformation'
+import * as si from 'systeminformation'
 import axios from 'axios'
 import { DateTime } from 'luxon'
 import BenchmarkResult from '#models/benchmark_result'
